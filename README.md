@@ -1,9 +1,9 @@
 # Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-- **Öğrenci No:** ...
-- **Ad Soyad:** ...
-- **Ders Grubu:** ...
-- **GitHub:** https://github.com/KULLANICIADIN/VeterinerKlinigi
+- **Öğrenci No:** B241210054
+- **Ad Soyad:** Aleyna Gündoğdu
+- **Ders Grubu:** 1.Öğretim - A Grubu
+- **GitHub:** https://github.com/aleynagunddogddu/VeterinerKlinigi
 
 ## Proje Hakkında
 ASP.NET Core MVC (.NET 10) ile geliştirilen bu uygulama; veteriner kliniğinin hizmetlerini,

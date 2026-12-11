@@ -14,7 +14,15 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
         options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
+    .AddErrorDescriber<TurkceIdentityErrorDescriber>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+
+// Giriş yapmamış kullanıcı ve yetkisiz erişim bizim sayfalarımıza yönlensin
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -44,8 +52,6 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-app.MapRazorPages()
-   .WithStaticAssets();
 
 // Uygulama açılırken: migration'ları uygula, rolleri, admin hesabını ve örnek verileri oluştur
 using (var scope = app.Services.CreateScope())

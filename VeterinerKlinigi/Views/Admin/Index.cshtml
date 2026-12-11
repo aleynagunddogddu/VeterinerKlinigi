@@ -1,0 +1,49 @@
+@model AdminPanelViewModel
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h1 class="h3 mb-4">Admin Paneli</h1>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Klinikler</h5>
+                <p class="display-6">@Model.KlinikSayisi</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Hizmetler</h5>
+                <p class="display-6">@Model.HizmetSayisi</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Veterinerler</h5>
+                <p class="display-6">@Model.VeterinerSayisi</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Evcil Hayvanlar</h5>
+                <p class="display-6">@Model.EvcilHayvanSayisi</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Bekleyen Randevular</h5>
+                <p class="display-6">@Model.BekleyenRandevuSayisi</p>
+            </div>
+        </div>
+    </div>
+</div>

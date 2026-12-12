@@ -8,4 +8,16 @@
 ## Proje Hakkında
 ASP.NET Core MVC (.NET 10) ile geliştirilen bu uygulama; veteriner kliniğinin hizmetlerini,
 hekimlerin uzmanlık alanlarını, evcil hayvanların aşı ve muayene geçmişini ve randevuları yönetir.
-REST API ve yapay zekâ asistanlarının kullanabileceği bir MCP sunucusu içerir.
+REST API ve yapay zekâ asistanlarının 
+kullanabileceği bir MCP sunucusu içerir.
+
+## Nasıl Çalıştırılır
+1. .NET 10 SDK kurulu olmalıdır.
+2. Depoyu klonlayın: `git clone https://github.com/aleynagunddogddu/VeterinerKlinigi.git`
+3. Klasöre girin: `cd VeterinerKlinigi`
+4. Uygulamayı çalıştırın: `dotnet run --project VeterinerKlinigi`
+5. Terminalde yazan adresi (örn. `http://localhost:5136`) tarayıcıda açın.
+
+Veritabanı (SQLite) ilk çalıştırmada otomatik oluşturulur ve örnek veriler eklenir.
+
+**Admin hesabı:** `b241210054@sakarya.edu.tr` / `sau`

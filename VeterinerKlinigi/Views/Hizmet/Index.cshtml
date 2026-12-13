@@ -1,0 +1,48 @@
+@model IEnumerable<Hizmet>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+
+<h1 class="h3 mb-3">Hizmetler</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Yeni Hizmet</a></p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Hizmet</th>
+            <th>Klinik</th>
+            <th>Süre</th>
+            <th>Ücret</th>
+            <th>Açıklama</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@h.Ad</td>
+                <td>@h.Klinik?.Ad</td>
+                <td>@h.SureDakika dk</td>
+                <td>@h.Ucret.ToString("N2") ₺</td>
+                <td>@h.Aciklama</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Admin" asp-action="Index">&larr; Admin Paneli</a>

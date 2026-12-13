@@ -11,6 +11,7 @@
             <div class="card-body">
                 <h5 class="card-title">Klinikler</h5>
                 <p class="display-6">@Model.KlinikSayisi</p>
+                <a asp-controller="Klinik" asp-action="Index" class="btn btn-outline-primary btn-sm">Yönet</a>
             </div>
         </div>
     </div>
@@ -19,6 +20,7 @@
             <div class="card-body">
                 <h5 class="card-title">Hizmetler</h5>
                 <p class="display-6">@Model.HizmetSayisi</p>
+                <a asp-controller="Hizmet" asp-action="Index" class="btn btn-outline-primary btn-sm">Yönet</a>
             </div>
         </div>
     </div>

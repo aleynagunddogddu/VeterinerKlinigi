@@ -21,3 +21,12 @@ kullanabileceği bir MCP sunucusu içerir.
 Veritabanı (SQLite) ilk çalıştırmada otomatik oluşturulur ve örnek veriler eklenir.
 
 **Admin hesabı:** `b241210054@sakarya.edu.tr` / `sau`
+
+## Geliştirme Durumu
+- [x] Veritabanı modelleri (Code First, migration)
+- [x] Roller (Admin, Veteriner, Üye) ve admin hesabı
+- [x] Üye kayıt ve giriş sayfaları
+- [x] Klinik ve Hizmet CRUD (Admin)
+- [ ] Veteriner, Evcil Hayvan, Aşı ve Randevu ekranları
+- [ ] REST API
+- [ ] MCP sunucusu

@@ -1,0 +1,39 @@
+@model VeterinerCreateViewModel
+@{
+    ViewData["Title"] = "Yeni Veteriner";
+}
+
+<h1 class="h3 mb-3">Yeni Veteriner</h1>
+
+<div class="row">
+    <div class="col-md-7">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h6">Giriş Hesabı</h2>
+                    <div class="mb-3">
+                        <label asp-for="Eposta" class="form-label"></label>
+                        <input asp-for="Eposta" class="form-control" autocomplete="off" />
+                        <span asp-validation-for="Eposta" class="text-danger"></span>
+                    </div>
+                    <div class="mb-0">
+                        <label asp-for="Sifre" class="form-label"></label>
+                        <input asp-for="Sifre" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Sifre" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <partial name="_VeterinerAlanlari" model="Model" />
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

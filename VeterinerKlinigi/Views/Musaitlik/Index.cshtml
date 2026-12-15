@@ -1,0 +1,54 @@
+@model IEnumerable<VeterinerMusaitlik>
+@{
+    var veteriner = (Veteriner)ViewBag.Veteriner;
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    ViewData["Title"] = "Müsaitlik Saatleri";
+}
+
+<h1 class="h3 mb-1">Müsaitlik Saatleri</h1>
+<p class="text-muted">@veteriner.AdSoyad</p>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+
+<p>
+    <a asp-action="Create" asp-route-veterinerId="@veteriner.Id" class="btn btn-primary">Yeni Saat Aralığı</a>
+    <a asp-controller="Veteriner" asp-action="Index" class="btn btn-secondary">Veterinerlere Dön</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Bu veteriner için henüz müsaitlik saati tanımlanmadı.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Gün</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@tr.DateTimeFormat.GetDayName(m.Gun)</td>
+                    <td>@m.BaslangicSaati.ToString("hh\\:mm")</td>
+                    <td>@m.BitisSaati.ToString("hh\\:mm")</td>
+                    <td class="text-end">
+                        <form asp-action="Delete" method="post" class="d-inline"
+                              onsubmit="return confirm('Bu saat aralığı silinsin mi?');">
+                            <input type="hidden" name="id" value="@m.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,41 @@
+@model VeterinerFormViewModel
+@{
+    var uzmanliklar = (List<Uzmanlik>)ViewBag.Uzmanliklar;
+    var hizmetler = (List<Hizmet>)ViewBag.Hizmetler;
+}
+
+<div class="mb-3">
+    <label asp-for="AdSoyad" class="form-label"></label>
+    <input asp-for="AdSoyad" class="form-control" />
+    <span asp-validation-for="AdSoyad" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="KlinikId" class="form-label"></label>
+    <select asp-for="KlinikId" asp-items="ViewBag.Klinikler" class="form-select"></select>
+    <span asp-validation-for="KlinikId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Uzmanlık Alanları</label>
+    @foreach (var u in uzmanliklar)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="UzmanlikIdleri" value="@u.Id"
+                   id="uzm_@u.Id" checked="@Model.UzmanlikIdleri.Contains(u.Id)" />
+            <label class="form-check-label" for="uzm_@u.Id">@u.Ad</label>
+        </div>
+    }
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Verebildiği Hizmetler</label>
+    @foreach (var h in hizmetler)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="HizmetIdleri" value="@h.Id"
+                   id="hiz_@h.Id" checked="@Model.HizmetIdleri.Contains(h.Id)" />
+            <label class="form-check-label" for="hiz_@h.Id">@h.Ad <span class="text-muted">(@h.Klinik?.Ad)</span></label>
+        </div>
+    }
+</div>

@@ -1,0 +1,49 @@
+@model IEnumerable<Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<h1 class="h3 mb-3">Veterinerler</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Yeni Veteriner</a></p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Klinik</th>
+            <th>Giriş E-postası</th>
+            <th>Uzmanlıklar</th>
+            <th>Hizmetler</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.AdSoyad</td>
+                <td>@v.Klinik?.Ad</td>
+                <td>@v.User?.Email</td>
+                <td>@(string.Join(", ", v.Uzmanliklar.Select(u => u.Ad)))</td>
+                <td>@(string.Join(", ", v.Hizmetler.Select(h => h.Ad)))</td>
+                <td class="text-end">
+                    <a asp-controller="Musaitlik" asp-action="Index" asp-route-veterinerId="@v.Id" class="btn btn-sm btn-outline-secondary">Müsaitlik</a>
+                    <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Admin" asp-action="Index">&larr; Admin Paneli</a>

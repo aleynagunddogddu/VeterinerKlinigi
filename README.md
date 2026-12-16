@@ -30,3 +30,8 @@ Veritabanı (SQLite) ilk çalıştırmada otomatik oluşturulur ve örnek verile
 - [ ] Veteriner, Evcil Hayvan, Aşı ve Randevu ekranları
 - [ ] REST API
 - [ ] MCP sunucusu
+- [ ] 
+
+- [ ] Hataları düzeltme
+      
+

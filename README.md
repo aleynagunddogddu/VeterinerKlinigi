@@ -33,5 +33,6 @@ Veritabanı (SQLite) ilk çalıştırmada otomatik oluşturulur ve örnek verile
 - [ ] 
 
 - [ ] Hataları düzeltme
+- [ ] Tasarımı değiştirme
       
 

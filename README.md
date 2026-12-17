@@ -34,5 +34,24 @@ Veritabanı (SQLite) ilk çalıştırmada otomatik oluşturulur ve örnek verile
 
 - [ ] Hataları düzeltme
 - [ ] Tasarımı değiştirme
-      
+
+## Veritabanı Modeli (ER Diyagramı)
+
+```mermaid
+erDiagram
+    KLINIK ||--o{ HIZMET : sunar
+    KLINIK ||--o{ VETERINER : calistirir
+    VETERINER }o--o{ UZMANLIK : sahiptir
+    VETERINER }o--o{ HIZMET : verebilir
+    VETERINER ||--o{ MUSAITLIK : tanimlar
+    KULLANICI ||--o{ EVCIL_HAYVAN : sahiptir
+    EVCIL_HAYVAN ||--o{ ASI_KAYDI : sahiptir
+    EVCIL_HAYVAN ||--o{ RANDEVU : icin
+    HIZMET ||--o{ RANDEVU : icin
+    VETERINER ||--o{ RANDEVU : yapar
+```
+
+- Veteriner-Uzmanlık ve Veteriner-Hizmet ilişkileri çoktan çoğadır (ara tabloları EF Core oluşturur).
+- Randevu kaydı, hizmetin süre ve ücretini randevu anındaki haliyle saklar.
+- Randevusu olan evcil hayvan, hizmet ve veteriner silinemez (Restrict).
 

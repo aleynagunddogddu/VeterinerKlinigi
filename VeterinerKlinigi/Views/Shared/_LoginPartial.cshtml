@@ -11,6 +11,12 @@
                 <a class="nav-link text-dark" asp-controller="EvcilHayvan" asp-action="Index">Evcil Hayvanlar</a>
             </li>
         }
+        @if (User.IsInRole(SeedData.UyeRol) || User.IsInRole(SeedData.AdminRol) || User.IsInRole(SeedData.VeterinerRol))
+        {
+            <li class="nav-item">
+                <a class="nav-link text-dark" asp-controller="Randevu" asp-action="Index">Randevular</a>
+            </li>
+        }
         @if (User.IsInRole(SeedData.AdminRol))
         {
             <li class="nav-item">

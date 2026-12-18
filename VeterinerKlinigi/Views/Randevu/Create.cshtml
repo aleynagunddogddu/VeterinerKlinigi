@@ -1,0 +1,92 @@
+@using VeterinerKlinigi.Services
+@model RandevuOlusturViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h1 class="h3 mb-3">Randevu Al</h1>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+@if (!string.IsNullOrEmpty(Model.Uyari))
+{
+    <div class="alert alert-warning">@Model.Uyari</div>
+}
+
+@if (!Model.Hayvanlar.Any())
+{
+    <div class="alert alert-info">
+        Randevu almak için önce bir evcil hayvan eklemelisiniz.
+        <a asp-controller="EvcilHayvan" asp-action="Create">Evcil hayvan ekle</a>
+    </div>
+}
+else
+{
+    <form method="get" asp-action="Create" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <label class="form-label" for="evcilHayvanId">Evcil Hayvan</label>
+            <select class="form-select" id="evcilHayvanId" name="evcilHayvanId" required>
+                <option value="">Seçiniz...</option>
+                @foreach (var h in Model.Hayvanlar)
+                {
+                    <option value="@h.Id" selected="@(Model.EvcilHayvanId == h.Id)">@h.Ad (@h.Tur)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="hizmetId">Hizmet</label>
+            <select class="form-select" id="hizmetId" name="hizmetId" required>
+                <option value="">Seçiniz...</option>
+                @foreach (var h in Model.Hizmetler)
+                {
+                    <option value="@h.Id" selected="@(Model.HizmetId == h.Id)">@h.Ad - @h.SureDakika dk - @h.Ucret.ToString("0.##") ₺</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="tarih">Tarih</label>
+            <input type="date" class="form-control" id="tarih" name="tarih" required
+                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                   value="@(Model.Tarih?.ToString("yyyy-MM-dd"))" />
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Uygun Saatleri Göster</button>
+        </div>
+    </form>
+
+    @if (Model.Slotlar != null)
+    {
+        if (!Model.Slotlar.Any())
+        {
+            <div class="alert alert-info">Seçilen gün için uygun saat bulunamadı. Başka bir gün deneyin.</div>
+        }
+        else
+        {
+            <h2 class="h5">Uygun Saatler (@Model.Tarih?.ToString("dd.MM.yyyy"))</h2>
+            @foreach (var grup in Model.Slotlar.GroupBy(s => new { s.VeterinerId, s.VeterinerAdi }))
+            {
+                <div class="card mb-3">
+                    <div class="card-header">@grup.Key.VeterinerAdi</div>
+                    <div class="card-body">
+                        @foreach (var slot in grup)
+                        {
+                            <form asp-action="Create" method="post" class="d-inline">
+                                <input type="hidden" name="evcilHayvanId" value="@Model.EvcilHayvanId" />
+                                <input type="hidden" name="hizmetId" value="@Model.HizmetId" />
+                                <input type="hidden" name="veterinerId" value="@slot.VeterinerId" />
+                                <input type="hidden" name="baslangic" value="@slot.Baslangic.ToString("yyyy-MM-ddTHH:mm")" />
+                                <button type="submit" class="btn btn-outline-primary btn-sm mb-1">
+                                    @slot.Baslangic.ToString("HH:mm") - @slot.Bitis.ToString("HH:mm")
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    }
+}
+
+<a asp-action="Index">&larr; Randevularıma dön</a>

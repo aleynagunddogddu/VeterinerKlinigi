@@ -1,0 +1,46 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu Detayı";
+}
+
+<h1 class="h3 mb-3">Randevu Detayı</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Evcil Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.Ad</dd>
+    <dt class="col-sm-3">Hizmet</dt>
+    <dd class="col-sm-9">@Model.Hizmet?.Ad</dd>
+    <dt class="col-sm-3">Veteriner</dt>
+    <dd class="col-sm-9">@Model.Veteriner?.AdSoyad</dd>
+    <dt class="col-sm-3">Başlangıç</dt>
+    <dd class="col-sm-9">@Model.Baslangic.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Bitiş</dt>
+    <dd class="col-sm-9">@Model.Bitis.ToString("dd.MM.yyyy HH:mm") (@Model.SureDakika dk)</dd>
+    <dt class="col-sm-3">Ücret</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("0.##") ₺</dd>
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9"><partial name="_DurumRozeti" model="Model.Durum" /></dd>
+    <dt class="col-sm-3">Muayene Notu</dt>
+    <dd class="col-sm-9">
+        @if (string.IsNullOrWhiteSpace(Model.MuayeneNotu))
+        {
+            <span class="text-muted">Henüz not yazılmadı.</span>
+        }
+        else
+        {
+            <span style="white-space:pre-line">@Model.MuayeneNotu</span>
+        }
+    </dd>
+</dl>
+
+<partial name="_Islemler" model="Model" />
+<a asp-action="Index" class="btn btn-secondary btn-sm">Listeye Dön</a>

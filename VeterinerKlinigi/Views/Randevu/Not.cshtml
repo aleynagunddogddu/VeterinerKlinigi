@@ -1,0 +1,29 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Muayene Notu";
+}
+
+<h1 class="h3 mb-1">Muayene Notu</h1>
+<p class="text-muted">
+    @Model.EvcilHayvan?.Ad - @Model.Hizmet?.Ad - @Model.Baslangic.ToString("dd.MM.yyyy HH:mm")
+</p>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Not" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <div class="mb-3">
+                <label class="form-label" for="muayeneNotu">Not</label>
+                <textarea class="form-control" id="muayeneNotu" name="muayeneNotu" rows="6" maxlength="2000">@Model.MuayeneNotu</textarea>
+                <div class="form-text">En fazla 2000 karakter.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>

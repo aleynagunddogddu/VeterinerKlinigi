@@ -1,7 +1,12 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using VeterinerKlinigi.Services;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using VeterinerKlinigi.Data;
+using VeterinerKlinigi.Services;
+
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +31,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<IRandevuService, RandevuService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

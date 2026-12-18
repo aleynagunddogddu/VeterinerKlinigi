@@ -1,0 +1,43 @@
+@model Randevu
+@{
+    var yonetici = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+}
+
+@if (yonetici && Model.Durum == RandevuDurumu.Bekliyor)
+{
+    <form asp-action="DurumDegistir" method="post" class="d-inline">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="durum" value="@RandevuDurumu.Onaylandi" />
+        <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+    </form>
+    <form asp-action="DurumDegistir" method="post" class="d-inline"
+          onsubmit="return confirm('Randevu reddedilsin mi?');">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="durum" value="@RandevuDurumu.Reddedildi" />
+        <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+    </form>
+}
+
+@if (yonetici && Model.Durum == RandevuDurumu.Onaylandi)
+{
+    <form asp-action="DurumDegistir" method="post" class="d-inline">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="durum" value="@RandevuDurumu.Tamamlandi" />
+        <button type="submit" class="btn btn-sm btn-primary">Tamamla</button>
+    </form>
+}
+
+@if (yonetici && Model.Durum == RandevuDurumu.Tamamlandi)
+{
+    <a asp-action="Not" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">Muayene Notu</a>
+}
+
+@if (Model.Durum == RandevuDurumu.Bekliyor || Model.Durum == RandevuDurumu.Onaylandi)
+{
+    <form asp-action="DurumDegistir" method="post" class="d-inline"
+          onsubmit="return confirm('Randevu iptal edilsin mi?');">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="durum" value="@RandevuDurumu.IptalEdildi" />
+        <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
+    </form>
+}

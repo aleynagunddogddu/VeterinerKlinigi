@@ -310,7 +310,7 @@ servis katmanını kullanır.
 
 **Bağlantı ve araç listesi**
 
-![MCP bağlantı](docs/ekran-goruntuleri/mcp-baglanti.png)
+
 ![MCP araçlar](docs/ekran-goruntuleri/mcp-araclar.png)
 
 **`uygun_saatler` çağrısı**

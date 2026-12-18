@@ -1,0 +1,23 @@
+@model AsiKaydi
+@{
+    ViewData["Title"] = "Aşı Kaydı Sil";
+}
+
+<h1 class="h3 mb-3">Aşı Kaydı Sil</h1>
+
+<div class="alert alert-warning">Bu aşı kaydını silmek istediğinizden emin misiniz?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Hayvan</dt>
+    <dd class="col-sm-9">@Model.EvcilHayvan?.Ad</dd>
+    <dt class="col-sm-3">Aşı</dt>
+    <dd class="col-sm-9">@Model.AsiAdi</dd>
+    <dt class="col-sm-3">Yapıldığı Tarih</dt>
+    <dd class="col-sm-9">@Model.YapildigiTarih.ToString("dd.MM.yyyy")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-controller="EvcilHayvan" asp-action="Details" asp-route-id="@Model.EvcilHayvanId" class="btn btn-secondary">Vazgeç</a>
+</form>

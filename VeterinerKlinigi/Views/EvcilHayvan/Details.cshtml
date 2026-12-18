@@ -1,0 +1,91 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+    var bugun = DateTime.Today;
+    var asilar = Model.AsiKayitlari.OrderByDescending(a => a.YapildigiTarih).ToList();
+}
+
+<h1 class="h3 mb-3">@Model.Ad</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+
+<div class="row mb-4">
+    @if (!string.IsNullOrEmpty(Model.FotoYolu))
+    {
+        <div class="col-md-3 mb-3">
+            <img src="@Model.FotoYolu" alt="@Model.Ad" class="img-thumbnail" />
+        </div>
+    }
+    <div class="col-md-9">
+        <dl class="row">
+            <dt class="col-sm-3">Tür</dt>
+            <dd class="col-sm-9">@Model.Tur</dd>
+            <dt class="col-sm-3">Irk</dt>
+            <dd class="col-sm-9">@Model.Irk</dd>
+            <dt class="col-sm-3">Doğum Tarihi</dt>
+            <dd class="col-sm-9">@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+            <dt class="col-sm-3">Kilo</dt>
+            <dd class="col-sm-9">@Model.Kilo.ToString("0.##") kg</dd>
+            @if (User.IsInRole("Admin"))
+            {
+                <dt class="col-sm-3">Sahibi</dt>
+                <dd class="col-sm-9">@Model.Sahip?.Email</dd>
+            }
+        </dl>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
+        <a asp-action="Index" class="btn btn-secondary btn-sm">Listeye Dön</a>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 mb-0">Aşı Kayıtları</h2>
+    <a asp-controller="AsiKaydi" asp-action="Create" asp-route-evcilHayvanId="@Model.Id" class="btn btn-primary btn-sm">Aşı Ekle</a>
+</div>
+
+@if (!asilar.Any())
+{
+    <div class="alert alert-info">Bu hayvan için henüz aşı kaydı yok.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Aşı</th>
+                <th>Yapıldığı Tarih</th>
+                <th>Sonraki Doz</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in asilar)
+            {
+                <tr>
+                    <td>@a.AsiAdi</td>
+                    <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        @if (a.SonrakiDozTarihi.HasValue)
+                        {
+                            @a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy")
+                            @if (a.SonrakiDozTarihi.Value.Date >= bugun)
+                            {
+                                <span class="badge bg-warning text-dark ms-1">Yaklaşan</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-controller="AsiKaydi" asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                        <a asp-controller="AsiKaydi" asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

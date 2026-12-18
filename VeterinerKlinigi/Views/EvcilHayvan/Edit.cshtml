@@ -1,0 +1,61 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = "Evcil Hayvan Düzenle";
+}
+
+<h1 class="h3 mb-3">Evcil Hayvan Düzenle</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label"></label>
+                <input asp-for="Ad" class="form-control" />
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Tur" class="form-label"></label>
+                <input asp-for="Tur" class="form-control" />
+                <span asp-validation-for="Tur" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Irk" class="form-label"></label>
+                <input asp-for="Irk" class="form-control" />
+                <span asp-validation-for="Irk" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DogumTarihi" class="form-label"></label>
+                <input asp-for="DogumTarihi" type="date" class="form-control" />
+                <span asp-validation-for="DogumTarihi" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Kilo" class="form-label"></label>
+                <input asp-for="Kilo" class="form-control" />
+                <div class="form-text">Ondalık için nokta kullanın (4.5).</div>
+                <span asp-validation-for="Kilo" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fotoğraf</label>
+                @if (!string.IsNullOrEmpty(Model.FotoYolu))
+                {
+                    <div class="mb-2">
+                        <img src="@Model.FotoYolu" alt="@Model.Ad" class="img-thumbnail" style="max-height:120px" />
+                    </div>
+                }
+                <input type="file" name="foto" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                <div class="form-text">Yeni bir dosya seçerseniz eskisinin yerine geçer.</div>
+                <span class="text-danger field-validation-valid" data-valmsg-for="foto" data-valmsg-replace="true"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+            <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

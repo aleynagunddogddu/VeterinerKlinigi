@@ -1,0 +1,70 @@
+@model IEnumerable<EvcilHayvan>
+@{
+    ViewData["Title"] = "Evcil Hayvanlar";
+    var admin = User.IsInRole("Admin");
+}
+
+<h1 class="h3 mb-3">Evcil Hayvanlarım</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">Yeni Evcil Hayvan</a></p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı evcil hayvan yok.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Adı</th>
+                <th>Tür</th>
+                <th>Irk</th>
+                <th>Doğum Tarihi</th>
+                <th>Kilo</th>
+                @if (admin)
+                {
+                    <th>Sahibi</th>
+                }
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var h in Model)
+            {
+                <tr>
+                    <td style="width:70px">
+                        @if (!string.IsNullOrEmpty(h.FotoYolu))
+                        {
+                            <img src="@h.FotoYolu" alt="@h.Ad" class="rounded" style="width:56px;height:56px;object-fit:cover" />
+                        }
+                    </td>
+                    <td>@h.Ad</td>
+                    <td>@h.Tur</td>
+                    <td>@h.Irk</td>
+                    <td>@h.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>@h.Kilo.ToString("0.##") kg</td>
+                    @if (admin)
+                    {
+                        <td>@h.Sahip?.Email</td>
+                    }
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Detay</a>
+                        <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

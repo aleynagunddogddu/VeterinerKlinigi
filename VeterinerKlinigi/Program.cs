@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Identity;
-using VeterinerKlinigi.Services;
-using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Services;
 
+// Ondalık sayılar her bilgisayarda "4.5" şeklinde okunsun
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
@@ -23,15 +24,38 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddErrorDescriber<TurkceIdentityErrorDescriber>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
-// Giriş yapmamış kullanıcı ve yetkisiz erişim bizim sayfalarımıza yönlensin
+// Giriş yapmamış kullanıcı ve yetkisiz erişim bizim sayfalarımıza yönlensin.
+// /api isteklerinde ise sayfaya yönlendirmek yerine 401 / 403 dönsün.
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
-});
-builder.Services.AddControllersWithViews();
 
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        else
+            context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        else
+            context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+});
+
+// MVC + API. Durum alanı JSON'da sayı yerine "Bekliyor" gibi yazı olarak görünsün
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+// Ortak iş kuralları: MVC, REST API ve MCP aynı servisi kullanır
 builder.Services.AddScoped<IRandevuService, RandevuService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -58,7 +82,6 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 // Uygulama açılırken: migration'ları uygula, rolleri, admin hesabını ve örnek verileri oluştur
 using (var scope = app.Services.CreateScope())

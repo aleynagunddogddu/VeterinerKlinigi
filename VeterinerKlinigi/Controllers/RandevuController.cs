@@ -138,4 +138,29 @@ public class RandevuController : Controller
         TempData["Basari"] = "Muayene notu kaydedildi.";
         return RedirectToAction(nameof(Details), new { id });
     }
+
+    // Sil (sadece Admin): randevuyu veritabanından kalıcı olarak siler
+    [Authorize(Roles = SeedData.AdminRol)]
+    public async Task<IActionResult> Delete(int? id)
+    {
+        if (id == null) return NotFound();
+        var randevu = await _randevu.GetirAsync(id.Value, KullaniciId, Admin, Vet);
+        if (randevu == null) return NotFound();
+        return View(randevu);
+    }
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = SeedData.AdminRol)]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var randevu = await _db.Randevular.FindAsync(id);
+        if (randevu == null) return NotFound();
+
+        _db.Randevular.Remove(randevu);
+        await _db.SaveChangesAsync();
+
+        TempData["Basari"] = "Randevu silindi.";
+        return RedirectToAction(nameof(Index));
+    }
 }

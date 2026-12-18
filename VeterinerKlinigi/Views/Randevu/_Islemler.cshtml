@@ -41,3 +41,8 @@
         <button type="submit" class="btn btn-sm btn-outline-danger">İptal Et</button>
     </form>
 }
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-dark">Sil</a>
+}
